@@ -1,59 +1,38 @@
-# ECommerce
+# FreshCart — Angular E-Commerce Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+[![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![SSR](https://img.shields.io/badge/SSR-Enabled-16A34A)](https://angular.dev/guide/ssr)
 
-## Development server
+A responsive e-commerce storefront frontend built with **Angular 22**, **Angular Signals**, **RxJS**, **Tailwind CSS v4**, and **SSR**. Integrated with an external RESTful e-commerce API (`ecommerce.routemisr.com`) for product discovery, cart and wishlist management, checkout, and order tracking.
 
-To start a local development server, run:
+> **Scope Note:** Frontend-only implementation built with Angular. Backend services and API endpoints are provided by an external REST API.
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Key Features
 
-## Code scaffolding
+- **Catalog & Search:** Browse products, categories, subcategories, and brands with keyword search, multi-filter sidebar, sorting, and pagination.
+- **Product Details & Reviews:** Image gallery, stock and rating indicators, quantity and live total calculation, related products, and customer reviews.
+- **Cart, Wishlist & Checkout:** Add/update/remove items, manage wishlist, select or enter shipping addresses, and place Cash on Delivery or online Stripe orders.
+- **Orders & Account:** View order history and itemized details, manage saved addresses, update profile/password, and recover forgotten passwords.
+- **Architecture & SSR:** Standalone components, lazy-loaded routes, functional route guards and HTTP interceptors, reactive state with Signals, and SSR support.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## Tech Stack
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Core:** Angular 22, TypeScript, RxJS, Angular Signals
+- **Styling & UI:** Tailwind CSS v4, Flowbite, FontAwesome, Swiper
+- **SSR & Tooling:** Angular SSR, Express, Vitest, Prettier
 
-```bash
-ng generate --help
-```
+---
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Getting Started
 
 ```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+git clone [https://github.com/mahmoudAtawfik/FreshCart-Modern-Angular-E-Commerce-.git](https://github.com/mahmoudAtawfik/FreshCart-Modern-Angular-E-Commerce-.git)
+cd FreshCart-Modern-Angular-E-Commerce-
+npm install
+npm start
