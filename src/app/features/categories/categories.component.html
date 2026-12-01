@@ -1,0 +1,66 @@
+<!-- ================= Categories Page Header Banner ================= -->
+<section class="bg-linear-to-r from-main to-emerald-500 text-white py-10 sm:py-14">
+  <div class="container space-y-5">
+
+    <!-- Breadcrumb (مسار التنقل العلوي) -->
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm text-white/80">
+      <a routerLink="/home" class="hover:text-white transition-colors">
+        Home
+      </a>
+      <span class="text-white/60">/</span>
+      <span class="text-white font-medium">
+        Categories
+      </span>
+    </nav>
+
+    <!-- Main Banner Content (الأيقونة والعنوان والوصف) -->
+    <div class="flex items-center gap-4 sm:gap-5">
+
+      <!-- Icon Box (المربع الشفاف للأيقونة) -->
+      <div
+        class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/10 flex items-center justify-center shrink-0 shadow-xs">
+        <i class="fa-solid fa-layer-group text-2xl sm:text-3xl text-white"></i>
+      </div>
+
+      <!-- Title & Subtitle -->
+      <div>
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+          All Categories
+        </h1>
+        <p class="text-xs sm:text-base text-white/90 mt-1">
+          Browse our wide range of product categories
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<section class="container mx-auto px-4 py-10">
+  @if (isLoading()) {
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+    @for (item of skeletonItems; track item) {
+    <div class="bg-white border border-gray-100 rounded-2xl p-4 animate-pulse space-y-3">
+      <div class="w-full h-48 bg-gray-200 rounded-xl"></div>
+      <div class="w-2/3 h-4 bg-gray-200 rounded mx-auto"></div>
+    </div>
+    }
+  </div>
+  } @else if (hasError()) {
+  <div class="bg-white border border-gray-100 rounded-2xl p-10 text-center space-y-3">
+    <p class="text-sm font-semibold text-secondry">Unable to load categories right now.</p>
+    <button type="button" (click)="getallcategory()"
+      class="px-5 py-2 rounded-full bg-main hover:bg-green-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+      Try Again
+    </button>
+  </div>
+  } @else {
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+    @for (category of categoryArray(); track category._id) {
+    <app-category-card [category]="category"></app-category-card>
+    } @empty {
+    <p class="col-span-full text-center text-sm text-gray-500 py-8">No categories available.</p>
+    }
+  </div>
+  }
+</section>

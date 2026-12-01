@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@import "flowbite/src/themes/default";
+
+@plugin "flowbite/plugin";
+
+@source "../../../../node_modules/flowbite";
+
+@theme {
+  --color-main: #16A34A;
+  --color-secondry: #21313C;
+  --animate-slide-left: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-right: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes slideInLeft {
+    0% {
+      opacity: 0;
+      transform: translateX(-80px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    0% {
+      opacity: 0;
+      transform: translateX(80px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  width: 100%;
+  padding-inline: 1rem;
+  box-sizing: border-box;
+}
+
+:root {
+  --main-color: #16A34A;
+  --second-color: #21313C;
+  --color-primary-100: #dcfce7;
+  --color-primary-50: #f0fdf4;
+}
+
+body {
+  font-family: "Exo", sans-serif;
+}
+
+.bg-primary-50 {
+  background-color: var(--color-primary-50);
+}
+
+.border-primary-100 {
+  border-color: var(--color-primary-100);
+}

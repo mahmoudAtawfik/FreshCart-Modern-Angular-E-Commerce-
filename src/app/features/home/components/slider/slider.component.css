@@ -1,0 +1,54 @@
+ /* swiper-container {
+   width: 100%;
+   height: 100%;
+ }
+
+ swiper-slide {
+   text-align: center;
+   font-size: 18px;
+   background: #444;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+ }
+
+ swiper-slide img {
+   display: block;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+ } */
+
+swiper-container::part(button-prev),
+swiper-container::part(button-next) {
+  width: 44px;
+  height: 44px;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #16a34a;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+  /* لتصغير حجم السهم الداخلي في الإصدارات الحديثة من Swiper */
+  --swiper-navigation-size: 16px;
+}
+
+swiper-container::part(button-prev):hover,
+swiper-container::part(button-next):hover {
+  background-color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* لضمان ضبط حجم السهم في حال كان Swiper يعتمد على ::after */
+swiper-container::part(button-prev)::after,
+swiper-container::part(button-next)::after {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+swiper-container::part(button-prev) {
+  left: 6px;
+}
+
+swiper-container::part(button-next) {
+  right: 6px;
+}

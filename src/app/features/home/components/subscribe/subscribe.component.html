@@ -1,0 +1,182 @@
+<section class="py-10 bg-white">
+  <div class="container">
+
+    <!-- Main Outer Card -->
+    <div
+      class="bg-linear-to-br from-emerald-50/70 via-white to-green-50/60 border border-emerald-100/80 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xs">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- ================= Left Column: Newsletter Form (7 Columns) ================= -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- Header Badge -->
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-main text-white flex items-center justify-center shrink-0 shadow-sm">
+              <i class="fa-regular fa-envelope text-xl"></i>
+            </div>
+            <div>
+              <span class="block text-xs font-bold tracking-wider text-main uppercase">NEWSLETTER</span>
+              <span class="text-xs text-gray-500 font-medium">50,000+ subscribers</span>
+            </div>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-secondry leading-tight">
+              Get the Freshest Updates <span class="text-main">Delivered Free</span>
+            </h2>
+            <p class="text-sm sm:text-base text-gray-500">
+              Weekly recipes, seasonal offers & exclusive member perks.
+            </p>
+          </div>
+
+          <!-- Feature Pills -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span
+              class="inline-flex items-center gap-2 bg-white border border-gray-100 rounded-full px-3.5 py-2 text-xs font-medium text-gray-700 shadow-2xs">
+              <span class="w-5 h-5 rounded-full bg-emerald-50 text-main flex items-center justify-center text-[10px]">
+                <i class="fa-solid fa-leaf"></i>
+              </span>
+              Fresh Picks Weekly
+            </span>
+
+            <span
+              class="inline-flex items-center gap-2 bg-white border border-gray-100 rounded-full px-3.5 py-2 text-xs font-medium text-gray-700 shadow-2xs">
+              <span class="w-5 h-5 rounded-full bg-emerald-50 text-main flex items-center justify-center text-[10px]">
+                <i class="fa-solid fa-truck"></i>
+              </span>
+              Free Delivery Codes
+            </span>
+
+            <span
+              class="inline-flex items-center gap-2 bg-white border border-gray-100 rounded-full px-3.5 py-2 text-xs font-medium text-gray-700 shadow-2xs">
+              <span class="w-5 h-5 rounded-full bg-emerald-50 text-main flex items-center justify-center text-[10px]">
+                <i class="fa-solid fa-tag"></i>
+              </span>
+              Members-Only Deals
+            </span>
+          </div>
+
+          <!-- Subscription Form -->
+          <form (ngSubmit)="onSubscribe()" class="space-y-2.5 pt-1" novalidate>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div class="flex-1 relative">
+                <label for="newsletter-email" class="sr-only">Email address</label>
+                <input id="newsletter-email" type="email" autocomplete="email" [formControl]="emailControl"
+                  (input)="showError.set(false)" placeholder="you@example.com"
+                  [attr.aria-invalid]="showError() && emailControl.invalid"
+                  aria-describedby="newsletter-error"
+                  [class.border-red-400]="showError() && emailControl.invalid"
+                  [class.focus:border-red-500]="showError() && emailControl.invalid"
+                  [class.border-gray-200]="!(showError() && emailControl.invalid)"
+                  class="w-full h-13 px-5 rounded-2xl bg-white border text-sm text-secondry placeholder:text-gray-400 focus:outline-none focus:border-main transition-colors disabled:bg-gray-50 disabled:text-gray-500" />
+              </div>
+
+              <button type="submit" [disabled]="isSubscribed()"
+                [class.bg-emerald-600]="isSubscribed()" [class.bg-main]="!isSubscribed()"
+                [class.hover:bg-green-700]="!isSubscribed()"
+                class="h-13 px-7 rounded-2xl text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 shrink-0 cursor-pointer disabled:cursor-default">
+                @if (isSubscribed()) {
+                <i class="fa-solid fa-check text-sm" aria-hidden="true"></i>
+                <span>You're In!</span>
+                } @else {
+                <span>Subscribe</span>
+                <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                }
+              </button>
+            </div>
+
+
+            @if (showError() && emailControl.invalid) {
+            <p id="newsletter-error" role="alert" class="text-xs text-red-500 font-medium flex items-center gap-1.5 pl-1">
+              <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+              @if (emailControl.hasError('required')) {
+              <span>Please enter your email address first.</span>
+              } @else if (emailControl.hasError('email')) {
+              <span>Please enter a valid email address (e.g. name@example.com).</span>
+              }
+            </p>
+            }
+
+            <p class="text-xs text-gray-400 flex items-center gap-1.5 pt-0.5 pl-1">
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400 text-[11px]" aria-hidden="true"></i>
+              <span>Unsubscribe anytime. No spam, ever.</span>
+            </p>
+          </form>
+
+        </div>
+
+        <!-- ================= Right Column: Mobile App Card (5 Columns) ================= -->
+        <div class="lg:col-span-5 lg:border-l lg:border-gray-200/70 lg:pl-10">
+          <div
+            class="bg-linear-to-br from-[#13232C] via-[#172B36] to-[#0E312D] rounded-3xl p-6 sm:p-8 text-white shadow-lg space-y-6">
+
+            <!-- Mobile App Badge -->
+            <div
+              class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/20 text-emerald-400 text-[11px] font-bold tracking-wider uppercase px-3 py-1.5 rounded-full">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span>MOBILE APP</span>
+            </div>
+
+            <!-- Heading & Offer -->
+            <div class="space-y-2">
+              <h3 class="text-xl sm:text-2xl font-bold text-white">
+                Shop Faster on Our App
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Get app-exclusive deals & 15% off your first order.
+              </p>
+            </div>
+
+            <!-- Store Buttons -->
+            <div class="space-y-3">
+              <!-- App Store -->
+              <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer"
+                class="flex items-center gap-3.5 bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl px-4 py-3 transition-colors group">
+                <i class="fa-brands fa-apple text-2xl text-white group-hover:scale-105 transition-transform" aria-hidden="true"></i>
+                <div class="text-left">
+                  <span class="block text-[10px] uppercase tracking-wider text-gray-400 leading-none">
+                    DOWNLOAD ON
+                  </span>
+                  <span class="block text-sm font-bold text-white mt-1">
+                    App Store
+                  </span>
+                </div>
+              </a>
+
+              <!-- Google Play -->
+              <a href="https://play.google.com" target="_blank" rel="noopener noreferrer"
+                class="flex items-center gap-3.5 bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl px-4 py-3 transition-colors group">
+                <i class="fa-brands fa-google-play text-xl text-white group-hover:scale-105 transition-transform" aria-hidden="true"></i>
+                <div class="text-left">
+                  <span class="block text-[10px] uppercase tracking-wider text-gray-400 leading-none">
+                    GET IT ON
+                  </span>
+                  <span class="block text-sm font-bold text-white mt-1">
+                    Google Play
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Rating Footer -->
+            <div class="flex items-center gap-2 text-xs text-gray-300 pt-1">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <span class="font-semibold text-white">4.9</span>
+              <span class="text-gray-400">• 100K+ downloads</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

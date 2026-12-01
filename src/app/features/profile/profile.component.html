@@ -1,0 +1,92 @@
+<section class="min-h-screen bg-gray-50/50 pb-12">
+  <!-- ================= Top Green Hero Banner ================= -->
+  <div class="bg-linear-to-r from-main to-emerald-600 text-white py-8 sm:py-10">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-emerald-100 mb-4">
+        <a routerLink="/home" class="hover:text-white transition-colors">Home</a>
+        <span>/</span>
+        <span class="font-semibold text-white">My Account</span>
+      </nav>
+
+      <!-- Header Content -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-user text-xl sm:text-2xl"></i>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">My Account</h1>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-0.5">
+            Manage your addresses and account settings
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Main Content Grid ================= -->
+  <div class="container mt-6 sm:mt-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- Left Sidebar Navigation (3 Columns) -->
+      <aside class="lg:col-span-3 bg-white rounded-2xl border border-gray-100 shadow-2xs p-4">
+        <h2 class="text-xs font-extrabold text-secondry uppercase tracking-wider px-3 mb-3">
+          My Account
+        </h2>
+
+        <nav class="space-y-1.5">
+          <!-- My Addresses Tab -->
+          <a
+            routerLink="addresses"
+            routerLinkActive="bg-emerald-50/80 text-main font-bold"
+            [routerLinkActiveOptions]="{ exact: false }"
+            #addrRla="routerLinkActive"
+            class="group flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm text-gray-600 hover:bg-gray-50 transition-all"
+          >
+            <div class="flex items-center gap-3">
+              <span
+                class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors"
+                [class.bg-main]="addrRla.isActive"
+                [class.text-white]="addrRla.isActive"
+                [class.bg-gray-100]="!addrRla.isActive"
+                [class.text-gray-500]="!addrRla.isActive"
+              >
+                <i class="fa-solid fa-location-dot text-xs"></i>
+              </span>
+              <span>My Addresses</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-[10px] opacity-60"></i>
+          </a>
+
+          <!-- Settings Tab -->
+          <a
+            routerLink="settings"
+            routerLinkActive="bg-emerald-50/80 text-main font-bold"
+            #setRla="routerLinkActive"
+            class="group flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm text-gray-600 hover:bg-gray-50 transition-all"
+          >
+            <div class="flex items-center gap-3">
+              <span
+                class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors"
+                [class.bg-main]="setRla.isActive"
+                [class.text-white]="setRla.isActive"
+                [class.bg-gray-100]="!setRla.isActive"
+                [class.text-gray-500]="!setRla.isActive"
+              >
+                <i class="fa-solid fa-gear text-xs"></i>
+              </span>
+              <span>Settings</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-[10px] opacity-60"></i>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Right Dynamic Child Outlet (9 Columns) -->
+      <div class="lg:col-span-9">
+        <router-outlet />
+      </div>
+
+    </div>
+  </div>
+</section>

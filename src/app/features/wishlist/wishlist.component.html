@@ -1,0 +1,133 @@
+<section class="py-8 sm:py-12 min-h-[70vh]">
+  <div class="container">
+
+    <!-- ================= Header Section ================= -->
+    <div class="flex items-center justify-between pb-5 mb-8 border-b border-gray-100">
+      <div class="flex items-center gap-3.5">
+        <!-- Circular Pink Heart Icon -->
+        <div class="w-10 h-10 rounded-full bg-red-50 text-red-500 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-heart text-base"></i>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-secondry tracking-tight">
+          My Wishlist
+        </h1>
+      </div>
+
+      @if (wishlistItems().length > 0) {
+        <span class="text-xs sm:text-sm font-medium text-gray-500">
+          {{ wishlistItems().length }} {{ wishlistItems().length === 1 ? 'item' : 'items' }}
+        </span>
+      }
+    </div>
+
+    <!-- ================= Wishlist Grid ================= -->
+    @if (isLoading()) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 sm:gap-6">
+        @for (item of skeletonItems; track item) {
+          <div class="bg-white border border-gray-100 rounded-3xl p-4 animate-pulse space-y-3">
+            <div class="w-full h-48 bg-gray-200 rounded-2xl"></div>
+            <div class="w-3/4 h-4 bg-gray-200 rounded"></div>
+            <div class="w-1/2 h-4 bg-gray-200 rounded"></div>
+          </div>
+        }
+      </div>
+    } @else if (hasError()) {
+      <div class="flex flex-col items-center justify-center text-center py-16 px-4 bg-white rounded-3xl border border-gray-100">
+        <div class="w-16 h-16 rounded-full bg-red-50 text-red-500 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-triangle-exclamation text-2xl" aria-hidden="true"></i>
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-secondry mb-1">Unable to load wishlist</h2>
+        <p class="text-xs sm:text-sm text-gray-500 max-w-sm mb-6">Something went wrong while fetching your wishlist.</p>
+        <button type="button" (click)="loadWishlist()"
+          class="px-6 py-2.5 rounded-full bg-main hover:bg-green-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          Try Again
+        </button>
+      </div>
+    } @else if (wishlistItems().length > 0) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 sm:gap-6">
+
+        @for (item of wishlistItems(); track item._id) {
+          <div class="group relative bg-white border border-gray-100 rounded-3xl p-4 shadow-2xs hover:shadow-md hover:border-emerald-100 transition-all duration-300 flex flex-col justify-between">
+
+            <!-- Floating Circular Trash Button (Top Right) -->
+            <button
+              type="button"
+              (click)="removeFromWishlist(item._id)"
+              [disabled]="isItemPending(item._id)"
+              [attr.aria-label]="'Remove ' + item.title + ' from wishlist'"
+              title="Remove from wishlist"
+              class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-white border border-gray-100 shadow-xs text-gray-400 hover:text-red-500 hover:bg-red-50 disabled:opacity-40 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <i class="fa-solid fa-trash-can text-xs" aria-hidden="true"></i>
+            </button>
+
+            <!-- Product Image -->
+            <a
+              [routerLink]="['/product', item._id]"
+              class="w-full h-48 sm:h-52 flex items-center justify-center p-3 mb-3 overflow-hidden"
+            >
+              <img
+                [src]="item.imageCover"
+                [alt]="item.title"
+                class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </a>
+
+            <!-- Product Info & Add Button -->
+            <div class="pt-1 space-y-2.5">
+              <!-- Title -->
+              <a
+                [routerLink]="['/product', item._id]"
+                class="block text-sm font-medium text-secondry hover:text-main line-clamp-1 transition-colors"
+                [title]="item.title"
+              >
+                {{ item.title }}
+              </a>
+
+              <!-- Price + Green Circular (+) Button -->
+              <div class="flex items-center justify-between pt-0.5">
+                <span class="text-sm sm:text-base font-extrabold text-secondry">
+                  {{ item.price }} EGP
+                </span>
+
+                <button
+                  type="button"
+                  (click)="addToCart(item._id)"
+                  [disabled]="isItemPending(item._id)"
+                  [attr.aria-label]="'Add ' + item.title + ' to cart'"
+                  title="Add to cart"
+                  class="w-8 h-8 rounded-full bg-main hover:bg-green-700 disabled:opacity-40 text-white flex items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer"
+                >
+                  <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        }
+
+      </div>
+    } @else {
+      <!-- ================= Empty Wishlist State ================= -->
+      <div class="flex flex-col items-center justify-center text-center py-16 px-4 bg-gray-50/50 rounded-3xl border border-gray-100">
+        <div class="w-16 h-16 rounded-full bg-red-50 text-red-400 flex items-center justify-center mb-4">
+          <i class="fa-regular fa-heart text-2xl"></i>
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-secondry mb-1">
+          Your wishlist is empty
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-500 max-w-sm mb-6">
+          Save items you love by clicking the heart icon on any product so you can easily find them later.
+        </p>
+        <a
+          routerLink="/products"
+          class="px-6 py-2.5 rounded-full bg-main hover:bg-green-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+        >
+          Explore Products
+        </a>
+      </div>
+    }
+
+  </div>
+</section>

@@ -1,0 +1,290 @@
+<section class="min-h-screen bg-[#f9fafb] py-6 sm:py-8">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm text-gray-500 mb-4">
+      <a routerLink="/home" class="hover:text-main transition-colors">Home</a>
+      <span>/</span>
+      <span class="text-secondry font-medium">Search Results</span>
+      @if (searchQuery()) {
+      <span>/</span>
+      <span class="text-main font-semibold truncate">"{{ searchQuery() }}"</span>
+      }
+    </nav>
+
+    <!-- Top Search Input Bar -->
+    <div class="mb-6">
+      <form (submit)="onPageSearchSubmit($event)" class="relative max-w-xl">
+        <i
+          class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
+        <input type="text" [formControl]="searchInput" placeholder="Search for products..."
+          aria-label="Search for products"
+          class="w-full pl-11 pr-20 py-2.5 text-sm bg-white border border-gray-200 rounded-xl text-secondry placeholder:text-gray-400 focus:border-main focus:outline-none transition-colors shadow-2xs" />
+
+        @if (searchInput.value) {
+        <button type="button" (click)="clearSearchInput()" aria-label="Clear query"
+          class="absolute right-11 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1 cursor-pointer">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+        }
+
+        <button type="submit" aria-label="Search"
+          class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-main hover:bg-green-700 text-white flex items-center justify-center transition-colors cursor-pointer">
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Mobile Filter Trigger -->
+    <div class="flex items-center justify-between gap-3 mb-4 lg:hidden">
+      <button type="button" (click)="toggleMobileFilters()"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs font-bold text-secondry hover:border-main transition-colors cursor-pointer">
+        <i class="fa-solid fa-sliders text-main"></i>
+        <span>Filters</span>
+      </button>
+
+      <span class="text-xs text-gray-500">
+        {{ filteredProducts().length }} results
+      </span>
+    </div>
+
+    <!-- Main Layout: Sidebar + Results -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Sidebar Filters (Desktop Sticky + Mobile Drawer) -->
+      <aside
+        [attr.role]="isMobileFiltersOpen() ? 'dialog' : null"
+        [attr.aria-modal]="isMobileFiltersOpen() ? 'true' : null"
+        aria-label="Filter products"
+        (click)="isMobileFiltersOpen() && toggleMobileFilters()"
+        (keydown.escape)="isMobileFiltersOpen() && toggleMobileFilters()"
+        [class]="isMobileFiltersOpen()
+          ? 'fixed inset-0 z-50 bg-black/40 flex lg:static lg:bg-transparent lg:block lg:col-span-3'
+          : 'hidden lg:block lg:col-span-3'">
+        <div
+          (click)="$event.stopPropagation()"
+          class="w-72 max-w-[85vw] lg:w-full bg-white border border-gray-100 rounded-2xl p-5 space-y-6 h-full lg:h-auto overflow-y-auto lg:sticky lg:top-24 shadow-2xs">
+
+          <!-- Mobile Close Header -->
+          <div class="flex items-center justify-between pb-3 border-b border-gray-100 lg:hidden">
+            <span class="text-sm font-bold text-secondry">Filter Products</span>
+            <button type="button" (click)="toggleMobileFilters()" aria-label="Close filters"
+              class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center cursor-pointer">
+              <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Categories Filter -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-bold text-secondry">Categories</h2>
+              @if (selectedCategories().length > 0 || selectedBrands().length > 0 || minPrice() !== null || maxPrice() !== null) {
+              <button type="button" (click)="resetFilters()"
+                class="text-[11px] font-semibold text-main hover:underline cursor-pointer">
+                Reset
+              </button>
+              }
+            </div>
+            <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+              @for (cat of availableCategories(); track cat) {
+              <label
+                class="flex items-center gap-2.5 text-xs sm:text-sm text-gray-600 hover:text-secondry cursor-pointer select-none">
+                <input type="checkbox" [checked]="selectedCategories().includes(cat)" (change)="toggleCategory(cat)"
+                  class="w-4 h-4 rounded border-gray-300 text-main focus:ring-main cursor-pointer" />
+                <span class="truncate">{{ cat }}</span>
+              </label>
+              }
+            </div>
+          </div>
+
+          <hr class="border-gray-100" />
+
+          <!-- Price Range Filter -->
+          <div>
+            <h2 class="text-sm font-bold text-secondry mb-3">Price Range</h2>
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+              <div>
+                <label for="minPriceInput" class="block text-[11px] text-gray-400 mb-1">Min (EGP)</label>
+                <input id="minPriceInput" type="number" min="0" [value]="minPrice() ?? ''" (input)="onMinPriceChange($event)"
+                  placeholder="0"
+                  class="w-full px-2.5 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg text-secondry focus:bg-white focus:border-main focus:outline-none" />
+              </div>
+              <div>
+                <label for="maxPriceInput" class="block text-[11px] text-gray-400 mb-1">Max (EGP)</label>
+                <input id="maxPriceInput" type="number" min="0" [value]="maxPrice() ?? ''" (input)="onMaxPriceChange($event)"
+                  placeholder="No limit"
+                  class="w-full px-2.5 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg text-secondry focus:bg-white focus:border-main focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Preset Chips -->
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" (click)="setPricePreset(0, 500)"
+                class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-gray-200 text-gray-600 hover:border-main hover:text-main transition-colors cursor-pointer">
+                Under 500
+              </button>
+              <button type="button" (click)="setPricePreset(0, 1000)"
+                class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-gray-200 text-gray-600 hover:border-main hover:text-main transition-colors cursor-pointer">
+                Under 1K
+              </button>
+              <button type="button" (click)="setPricePreset(0, 5000)"
+                class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-gray-200 text-gray-600 hover:border-main hover:text-main transition-colors cursor-pointer">
+                Under 5K
+              </button>
+              <button type="button" (click)="setPricePreset(0, 10000)"
+                class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-gray-200 text-gray-600 hover:border-main hover:text-main transition-colors cursor-pointer">
+                Under 10K
+              </button>
+            </div>
+          </div>
+
+          <!-- Brands Filter (if available) -->
+          @if (availableBrands().length > 0) {
+          <hr class="border-gray-100" />
+          <div>
+            <h2 class="text-sm font-bold text-secondry mb-3">Brands</h2>
+            <div class="space-y-2 max-h-44 overflow-y-auto pr-1">
+              @for (brand of availableBrands(); track brand) {
+              <label
+                class="flex items-center gap-2.5 text-xs sm:text-sm text-gray-600 hover:text-secondry cursor-pointer select-none">
+                <input type="checkbox" [checked]="selectedBrands().includes(brand)" (change)="toggleBrand(brand)"
+                  class="w-4 h-4 rounded border-gray-300 text-main focus:ring-main cursor-pointer" />
+                <span class="truncate">{{ brand }}</span>
+              </label>
+              }
+            </div>
+          </div>
+          }
+
+          <!-- Mobile Apply Button -->
+          <button type="button" (click)="toggleMobileFilters()"
+            class="w-full py-2.5 rounded-xl bg-main text-white text-xs font-bold lg:hidden cursor-pointer">
+            Show {{ filteredProducts().length }} Results
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Content Area -->
+      <div class="lg:col-span-9 space-y-5">
+
+        <!-- Toolbar: View Mode Toggle + Sort By -->
+        <div
+          class="bg-white border border-gray-100 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+          <!-- Grid / List Toggle -->
+          <div class="flex items-center gap-1.5">
+            <button type="button" (click)="setViewMode('grid')" aria-label="Grid view" [attr.aria-pressed]="viewMode() === 'grid'"
+              [class]="viewMode() === 'grid'
+                ? 'w-8 h-8 rounded-lg bg-main text-white flex items-center justify-center transition-colors cursor-pointer'
+                : 'w-8 h-8 rounded-lg bg-gray-100 text-gray-500 hover:text-secondry flex items-center justify-center transition-colors cursor-pointer'">
+              <i class="fa-solid fa-table-cells-large text-xs" aria-hidden="true"></i>
+            </button>
+            <button type="button" (click)="setViewMode('list')" aria-label="List view" [attr.aria-pressed]="viewMode() === 'list'"
+              [class]="viewMode() === 'list'
+                ? 'w-8 h-8 rounded-lg bg-main text-white flex items-center justify-center transition-colors cursor-pointer'
+                : 'w-8 h-8 rounded-lg bg-gray-100 text-gray-500 hover:text-secondry flex items-center justify-center transition-colors cursor-pointer'">
+              <i class="fa-solid fa-list text-xs" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-2.5 ml-auto">
+            <label for="sortSelect" class="text-xs text-gray-400">Sort by:</label>
+            <select id="sortSelect" [value]="sortBy()" (change)="onSortChange($event)"
+              class="px-3 py-1.5 text-xs font-medium text-secondry bg-white border border-gray-200 rounded-lg focus:border-main focus:outline-none cursor-pointer">
+              <option value="relevance">Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loading Skeletons -->
+        @if (isLoading()) {
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 animate-pulse">
+          @for (n of skeletonItems; track n) {
+          <div class="bg-white border border-gray-100 rounded-2xl p-4 space-y-3">
+            <div class="h-44 bg-gray-200 rounded-xl"></div>
+            <div class="h-3 w-1/3 bg-gray-200 rounded"></div>
+            <div class="h-4 w-3/4 bg-gray-200 rounded"></div>
+            <div class="flex items-center justify-between pt-2">
+              <div class="h-4 w-1/3 bg-gray-200 rounded"></div>
+              <div class="w-8 h-8 bg-gray-200 rounded-full"></div>
+            </div>
+          </div>
+          }
+        </div>
+        }
+
+        <!-- Error State -->
+        @else if (errorMessage()) {
+        <div class="bg-white border border-red-100 rounded-2xl p-10 text-center space-y-3">
+          <i class="fa-solid fa-circle-exclamation text-3xl text-red-500" aria-hidden="true"></i>
+          <p class="text-sm font-bold text-secondry">{{ errorMessage() }}</p>
+          <button type="button" (click)="retrySearch()"
+            class="px-5 py-2 rounded-xl bg-main text-white text-xs font-bold hover:bg-green-700 transition-colors cursor-pointer">
+            Retry Search
+          </button>
+        </div>
+        }
+
+        <!-- Empty State -->
+        @else if (paginatedProducts().length === 0) {
+        <div class="bg-white border border-gray-100 rounded-2xl p-12 text-center space-y-3">
+          <div class="w-14 h-14 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto text-xl">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <h2 class="text-base font-bold text-secondry">No products found</h2>
+          <p class="text-xs sm:text-sm text-gray-500 max-w-md mx-auto">
+            We couldn't find any products matching your current search or filter criteria.
+          </p>
+          <button type="button" (click)="resetFilters(); clearSearchInput()"
+            class="mt-2 px-5 py-2.5 rounded-xl bg-main text-white text-xs font-bold hover:bg-green-700 transition-colors cursor-pointer">
+            Reset Search & Filters
+          </button>
+        </div>
+        }
+
+        <!-- Products Grid / List using ProductCardComponent -->
+        @else {
+        <div
+          [class]="viewMode() === 'grid'
+            ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4'
+            : 'flex flex-col gap-3.5'">
+
+          @for (product of paginatedProducts(); track product._id) {
+          <app-product-card [product]="product" [viewMode]="viewMode()" />
+          }
+        </div>
+
+        <!-- Pagination -->
+        @if (totalPages() > 1) {
+        <div class="flex items-center justify-center gap-1.5 pt-6">
+          <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1"
+            aria-label="Previous page"
+            class="w-8 h-8 rounded-lg border border-gray-200 bg-white text-gray-600 hover:border-main hover:text-main disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center text-xs transition-colors cursor-pointer">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          @for (page of pagesArray(); track page) {
+          <button type="button" (click)="goToPage(page)"
+            [attr.aria-label]="'Page ' + page"
+            [attr.aria-current]="currentPage() === page ? 'page' : null"
+            [class]="currentPage() === page
+              ? 'w-8 h-8 rounded-lg bg-main text-white text-xs font-bold flex items-center justify-center cursor-pointer'
+              : 'w-8 h-8 rounded-lg border border-gray-200 bg-white text-gray-600 hover:border-main hover:text-main text-xs font-medium flex items-center justify-center transition-colors cursor-pointer'">
+            {{ page }}
+          </button>
+          }
+
+          <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()"
+            aria-label="Next page"
+            class="w-8 h-8 rounded-lg border border-gray-200 bg-white text-gray-600 hover:border-main hover:text-main disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center text-xs transition-colors cursor-pointer">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        }
+        }
+      </div>
+    </div>
+  </div>
+</section>

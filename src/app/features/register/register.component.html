@@ -1,0 +1,317 @@
+<section class="min-h-screen bg-gray-50/40 py-10 sm:py-14 lg:py-16 flex items-center">
+  <div class="container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start max-w-6xl mx-auto">
+
+      <!-- ================= Left Column: Brand Value & Testimonial (6 Cols) ================= -->
+      <div class="lg:col-span-6 space-y-8 lg:pt-6">
+
+        <!-- Welcome Heading -->
+        <div class="space-y-3">
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-secondry tracking-tight">
+            Welcome to <span class="text-main">FreshCart</span>
+          </h1>
+          <p class="text-sm sm:text-base text-gray-600 leading-relaxed max-w-md">
+            Join thousands of happy customers who enjoy fresh groceries delivered right to their doorstep.
+          </p>
+        </div>
+
+        <!-- Feature Highlights List -->
+        <div class="space-y-5">
+
+          <!-- Feature 1 -->
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-full bg-emerald-100/80 text-main flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-star text-sm"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-secondry">Premium Quality</h3>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                Premium quality products sourced from trusted suppliers.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-full bg-emerald-100/80 text-main flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-truck-fast text-sm"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-secondry">Fast Delivery</h3>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                Same-day delivery available in most areas
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-full bg-emerald-100/80 text-main flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-shield-halved text-sm"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-secondry">Secure Shopping</h3>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                Your data and payments are completely secure
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Customer Testimonial Card -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-5 sm:p-6 shadow-2xs max-w-lg space-y-3.5">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-emerald-100 text-main flex items-center justify-center shrink-0 overflow-hidden">
+               <img class="w-full" src="assets/imgs/1.webp" alt="Sarah Johnson customer avatar">
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-secondry">Sarah Johnson</h4>
+              <div class="flex items-center gap-0.5 text-amber-400 text-xs mt-0.5">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-gray-600 italic leading-relaxed">
+            "FreshCart has transformed my shopping experience. The quality of the products is outstanding, and the delivery is always on time. Highly recommend!"
+          </p>
+        </div>
+
+      </div>
+
+      <!-- ================= Right Column: Create Account Card (6 Cols) ================= -->
+      <div class="lg:col-span-6">
+        <div class="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50 p-6 sm:p-9 lg:p-10">
+
+          <!-- Card Header -->
+          <div class="text-center space-y-1.5 mb-7">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-secondry">
+              Create Your Account
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-500">
+              Start your fresh journey with us today
+            </p>
+          </div>
+
+          <!-- Social Auth Buttons -->
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              class="flex items-center justify-center gap-2.5 py-2.5 px-4 border border-gray-200 hover:bg-gray-50 rounded-xl text-xs sm:text-sm font-semibold text-secondry transition-colors cursor-pointer"
+            >
+              <i class="fa-brands fa-google text-red-500 text-base"></i>
+              <span>Google</span>
+            </button>
+
+            <button
+              type="button"
+              class="flex items-center justify-center gap-2.5 py-2.5 px-4 border border-gray-200 hover:bg-gray-50 rounded-xl text-xs sm:text-sm font-semibold text-secondry transition-colors cursor-pointer"
+            >
+              <i class="fa-brands fa-facebook text-blue-600 text-base"></i>
+              <span>Facebook</span>
+            </button>
+          </div>
+
+          <!-- Divider -->
+          <div class="relative my-6 flex items-center justify-center">
+            <div class="border-t border-gray-200 w-full"></div>
+            <span class="bg-white px-4 text-xs font-medium text-gray-400">or</span>
+            <div class="border-t border-gray-200 w-full"></div>
+          </div>
+
+          <!-- API Error Alert -->
+          @if (apiError()) {
+            <div role="alert" class="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-medium flex items-center gap-2">
+              <i class="fa-solid fa-circle-exclamation text-sm" aria-hidden="true"></i>
+              <span>{{ apiError() }}</span>
+            </div>
+          }
+
+          <!-- Registration Form -->
+          <form [formGroup]="registerForm" (ngSubmit)="register()" class="space-y-4">
+
+            <!-- Name -->
+            <div class="space-y-1.5">
+              <label for="name" class="block text-xs sm:text-sm font-semibold text-secondry">
+                Name<span class="text-red-500">*</span>
+              </label>
+              <input
+                id="name"
+                type="text"
+                formControlName="name"
+                placeholder="Ali"
+                class="w-full h-11 px-4 rounded-xl border border-gray-200 text-sm text-secondry placeholder:text-gray-400 focus:outline-none focus:border-main transition-colors"
+              />
+              @if (registerForm.get('name')?.touched && registerForm.get('name')?.invalid) {
+                <p class="text-[11px] text-red-500 font-medium">
+                  Name is required (at least 3 characters).
+                </p>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="space-y-1.5">
+              <label for="email" class="block text-xs sm:text-sm font-semibold text-secondry">
+                Email<span class="text-red-500">*</span>
+              </label>
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="ali@example.com"
+                class="w-full h-11 px-4 rounded-xl border border-gray-200 text-sm text-secondry placeholder:text-gray-400 focus:outline-none focus:border-main transition-colors"
+              />
+              @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+                <p class="text-[11px] text-red-500 font-medium">
+                  Please enter a valid email address.
+                </p>
+              }
+            </div>
+
+            <!-- Password + Strength Meter -->
+            <div class="space-y-1.5">
+              <label for="password" class="block text-xs sm:text-sm font-semibold text-secondry">
+                Password<span class="text-red-500">*</span>
+              </label>
+              <input
+                id="password"
+                type="password"
+                autocomplete="new-password"
+                formControlName="password"
+                placeholder="create a strong password"
+                [class.border-red-400]="registerForm.controls.password.touched && registerForm.controls.password.invalid"
+                class="w-full h-11 px-4 rounded-xl border border-gray-200 text-sm text-secondry placeholder:text-gray-400 focus:outline-none focus:border-main transition-colors"
+              />
+
+              <!-- Strength Bar & Label -->
+              <div class="flex items-center gap-3 pt-1">
+                <div class="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                  <div
+                    [class]="passwordStrength().width + ' ' + passwordStrength().color"
+                    class="h-full transition-all duration-300 rounded-full"
+                  ></div>
+                </div>
+                <span [class]="passwordStrength().text" class="text-xs font-semibold shrink-0">
+                  {{ passwordStrength().label }}
+                </span>
+              </div>
+
+              <p class="text-[11px] text-gray-500">
+                Must be at least 8 characters with numbers and symbols
+              </p>
+
+              @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {
+                <p class="text-[11px] text-red-500 font-medium">
+                  Password must be 8+ chars and include letters, numbers, and a symbol.
+                </p>
+              }
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="space-y-1.5">
+              <label for="rePassword" class="block text-xs sm:text-sm font-semibold text-secondry">
+                Confirm Password<span class="text-red-500">*</span>
+              </label>
+              <input
+                id="rePassword"
+                type="password"
+                autocomplete="new-password"
+                formControlName="rePassword"
+                placeholder="confirm your password"
+                [class.border-red-400]="registerForm.controls.rePassword.touched && (registerForm.controls.rePassword.invalid || registerForm.hasError('mismatch'))"
+                class="w-full h-11 px-4 rounded-xl border border-gray-200 text-sm text-secondry placeholder:text-gray-400 focus:outline-none focus:border-main transition-colors"
+              />
+              @if (registerForm.controls.rePassword.touched && registerForm.controls.rePassword.hasError('required')) {
+                <p class="text-[11px] text-red-500 font-medium">
+                  Please confirm your password.
+                </p>
+              } @else if (registerForm.controls.rePassword.touched && registerForm.hasError('mismatch')) {
+                <p class="text-[11px] text-red-500 font-medium">
+                  Passwords do not match.
+                </p>
+              }
+            </div>
+
+            <!-- Phone Number -->
+            <div class="space-y-1.5">
+              <label for="phone" class="block text-xs sm:text-sm font-semibold text-secondry">
+                Phone Number<span class="text-red-500">*</span>
+              </label>
+              <input
+                id="phone"
+                type="tel"
+                autocomplete="tel"
+                formControlName="phone"
+                placeholder="01012345678"
+                [class.border-red-400]="registerForm.controls.phone.touched && registerForm.controls.phone.invalid"
+                class="w-full h-11 px-4 rounded-xl border border-gray-200 text-sm text-secondry placeholder:text-gray-400 focus:outline-none focus:border-main transition-colors"
+              />
+              @if (registerForm.controls.phone.touched && registerForm.controls.phone.invalid) {
+                <p class="text-[11px] text-red-500 font-medium">
+                  Please enter a valid Egyptian mobile number (e.g. 010xxxxxxxx).
+                </p>
+              }
+            </div>
+
+            <!-- Terms & Privacy Policy Checkbox -->
+            <div class="pt-1 space-y-1">
+              <div class="inline-flex items-center gap-2.5 select-none">
+                <input
+                  id="register-terms"
+                  type="checkbox"
+                  formControlName="terms"
+                  class="w-4 h-4 rounded border-gray-300 text-main focus:ring-main accent-[#16A34A] cursor-pointer"
+                />
+                <span class="text-xs text-secondry">
+                  <label for="register-terms" class="cursor-pointer">I agree to the</label>
+                  <a routerLink="/terms" class="text-main font-semibold hover:underline mx-1">Terms of Service</a>
+                  and
+                  <a routerLink="/privacy-policy" class="text-main font-semibold hover:underline ml-1">Privacy Policy</a>
+                  <span class="text-red-500"> *</span>
+                </span>
+              </div>
+              @if (registerForm.get('terms')?.touched && registerForm.get('terms')?.invalid) {
+                <p class="text-[11px] text-red-500 font-medium">
+                  You must agree to the Terms of Service and Privacy Policy.
+                </p>
+              }
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              [disabled]="isLoading()"
+              class="w-full h-12 mt-2 bg-main hover:bg-green-700 disabled:bg-green-400 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
+            >
+              @if (isLoading()) {
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <span>Creating Account...</span>
+              } @else {
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Create My Account</span>
+              }
+            </button>
+
+          </form>
+
+          <!-- Footer Sign In Link -->
+          <div class="mt-6 pt-5 border-t border-gray-100 text-center">
+            <p class="text-xs sm:text-sm text-gray-600">
+              Already have an account?
+              <a routerLink="/login" class="text-main font-bold hover:underline ml-1">
+                Sign In
+              </a>
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

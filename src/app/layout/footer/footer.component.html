@@ -1,0 +1,176 @@
+<section class="bg-primary-50 border-y border-primary-100">
+  <div class="container px-4 py-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Feature 1: Free Shipping -->
+      <div class="flex items-center gap-4  ">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-main shrink-0 text-xl">
+          <i class="fa-solid fa-truck"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-sm text-gray-900">Free Shipping</h4>
+          <p class="text-xs text-gray-500 mt-0.5">On orders over 500 EGP</p>
+        </div>
+      </div>
+
+      <!-- Feature 2: Easy Returns -->
+      <div class="flex items-center gap-4  ">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-main shrink-0 text-xl">
+          <i class="fa-solid fa-arrow-rotate-left"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-sm text-gray-900">Easy Returns</h4>
+          <p class="text-xs text-gray-500 mt-0.5">14-day return policy</p>
+        </div>
+      </div>
+
+      <!-- Feature 3: Secure Payment -->
+      <div class="flex items-center gap-4  ">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-main shrink-0 text-xl">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-sm text-gray-900">Secure Payment</h4>
+          <p class="text-xs text-gray-500 mt-0.5">100% secure checkout</p>
+        </div>
+      </div>
+
+      <!-- Feature 4: 24/7 Support -->
+      <div class="flex items-center gap-4  ">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-main shrink-0 text-xl">
+          <i class="fa-solid fa-headset"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-sm text-gray-900">24/7 Support</h4>
+          <p class="text-xs text-gray-500 mt-0.5">Contact us anytime</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<footer class="bg-[#111c24] text-white pt-12 pb-6 border-t border-gray-800">
+  <div class="container ">
+    <!-- ================= 2. Main Footer Links & Info ================= -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 py-10 border-b border-gray-800/80">
+
+      <!-- Logo & Company Bio (تأخذ عمودين في الشاشات الكبيرة) -->
+      <div class="lg:col-span-2 space-y-4">
+        <!-- Logo Box -->
+        <a routerLink="/home" aria-label="FreshCart Home" class="bg-white px-4 py-2 rounded-lg inline-flex items-center gap-2">
+          <i class="fa-solid fa-cart-shopping text-main text-2xl"></i>
+          <span class="text-2xl font-bold tracking-tight text-gray-900">FreshCart</span>
+        </a>
+
+        <p class="text-gray-400 text-sm leading-relaxed pr-4">
+          FreshCart is your one-stop destination for quality products. From fashion to electronics, we bring you the best brands at competitive prices with a seamless shopping experience.
+        </p>
+
+        <!-- Contact Info -->
+        <div class="space-y-2.5 text-sm text-gray-400 pt-1">
+          <a href="tel:+18001234567" class="flex items-center gap-2.5 hover:text-main transition-colors">
+            <i class="fa-solid fa-phone text-main"></i>
+            <span>+1 (800) 123-4567</span>
+          </a>
+          <a href="mailto:support@freshcart.com" class="flex items-center gap-2.5 hover:text-main transition-colors">
+            <i class="fa-regular fa-envelope text-main"></i>
+            <span>support@freshcart.com</span>
+          </a>
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid fa-location-dot text-main"></i>
+            <span>123 Commerce Street, New York, NY 10001</span>
+          </div>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="flex items-center gap-3 pt-2">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-full bg-[#1a2933] hover:bg-main text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+            <i class="fa-brands fa-facebook-f text-sm"></i>
+          </a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="w-9 h-9 rounded-full bg-[#1a2933] hover:bg-main text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+            <i class="fa-brands fa-twitter text-sm"></i>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-[#1a2933] hover:bg-main text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-full bg-[#1a2933] hover:bg-main text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+            <i class="fa-brands fa-youtube text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shop Column -->
+      <div class="space-y-4">
+        <h3 class="text-white font-bold text-base tracking-wide">Shop</h3>
+        <ul class="space-y-2.5">
+          <li><a routerLink="/products" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">All Products</a></li>
+          <li><a routerLink="/categories" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Categories</a></li>
+          <li><a routerLink="/brands" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Brands</a></li>
+          <li><a routerLink="/products" [queryParams]="{category: 'electronics'}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Electronics</a></li>
+          <li><a routerLink="/products" [queryParams]="{category: &quot;men's-fashion&quot;}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Men's Fashion</a></li>
+          <li><a routerLink="/products" [queryParams]="{category: &quot;women's-fashion&quot;}" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Women's Fashion</a></li>
+        </ul>
+      </div>
+
+      <!-- Account Column -->
+      <div class="space-y-4">
+        <h3 class="text-white font-bold text-base tracking-wide">Account</h3>
+        <ul class="space-y-2.5">
+          <li><a routerLink="/profile" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">My Account</a></li>
+          <li><a routerLink="/allorders" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Order History</a></li>
+          <li><a routerLink="/wishlist" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Wishlist</a></li>
+          <li><a routerLink="/cart" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Shopping Cart</a></li>
+          <li><a routerLink="/login" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Sign In</a></li>
+          <li><a routerLink="/register" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Create Account</a></li>
+        </ul>
+      </div>
+
+      <!-- Support Column -->
+      <div class="space-y-4">
+        <h3 class="text-white font-bold text-base tracking-wide">Support</h3>
+        <ul class="space-y-2.5">
+          <li><a routerLink="/contact" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Contact Us</a></li>
+          <li><a routerLink="/contact" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Help Center</a></li>
+          <li><a routerLink="/terms" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Shipping Info</a></li>
+          <li><a routerLink="/terms" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Returns & Refunds</a></li>
+          <li><a routerLink="/allorders" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Track Order</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal Column -->
+      <div class="space-y-4">
+        <h3 class="text-white font-bold text-base tracking-wide">Legal</h3>
+        <ul class="space-y-2.5">
+          <li><a routerLink="/privacy-policy" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Privacy Policy</a></li>
+          <li><a routerLink="/terms" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Terms of Service</a></li>
+          <li><a routerLink="/privacy-policy" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Cookie Policy</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ================= 3. Bottom Copyright & Payment Methods ================= -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 text-xs text-gray-500">
+      <div>
+        <p>© 2026 FreshCart. All rights reserved.</p>
+        <p>^Mahmoud-Tawfik^</p>
+      </div>
+
+      <!-- Payment Method Icons -->
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5 hover:text-gray-300 transition-colors cursor-pointer">
+          <i class="fa-brands fa-cc-visa text-lg"></i> Visa
+        </span>
+        <span class="flex items-center gap-1.5 hover:text-gray-300 transition-colors cursor-pointer">
+          <i class="fa-brands fa-cc-mastercard text-lg"></i> Mastercard
+        </span>
+        <span class="flex items-center gap-1.5 hover:text-gray-300 transition-colors cursor-pointer">
+          <i class="fa-brands fa-cc-paypal text-lg"></i> PayPal
+        </span>
+      </div>
+    </div>
+
+  </div>
+</footer>

@@ -1,0 +1,241 @@
+<div class="space-y-6">
+
+  <!-- Page Header -->
+  <div>
+    <h2 class="text-lg sm:text-xl font-extrabold text-secondry">Account Settings</h2>
+    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+      Update your profile information and change your password
+    </p>
+  </div>
+
+  <!-- ================= 1. Profile Information Card ================= -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-2xs p-5 sm:p-7">
+    <!-- Card Header -->
+    <div class="flex items-center gap-3.5 mb-6">
+      <div class="w-10 h-10 rounded-xl bg-emerald-50 text-main flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-user text-sm"></i>
+      </div>
+      <div>
+        <h3 class="text-sm sm:text-base font-bold text-secondry">Profile Information</h3>
+        <p class="text-xs text-gray-400">Update your personal details</p>
+      </div>
+    </div>
+
+    <!-- Profile Form -->
+    <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()" class="space-y-4">
+      <!-- Full Name -->
+      <div>
+        <label for="fullName" class="block text-xs font-semibold text-secondry mb-1.5">
+          Full Name
+        </label>
+        <input
+          id="fullName"
+          type="text"
+          formControlName="name"
+          placeholder="Enter your full name"
+          class="w-full py-2.5 px-4 text-sm text-gray-700 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-main focus:ring-1 focus:ring-main transition-all"
+          [class.border-red-400]="profileForm.controls.name.touched && profileForm.controls.name.invalid"
+        />
+        @if (profileForm.controls.name.touched && profileForm.controls.name.invalid) {
+          <p class="mt-1 text-xs text-red-500">Full name is required (at least 3 characters).</p>
+        }
+      </div>
+
+      <!-- Email Address -->
+      <div>
+        <label for="emailAddress" class="block text-xs font-semibold text-secondry mb-1.5">
+          Email Address
+        </label>
+        <input
+          id="emailAddress"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          class="w-full py-2.5 px-4 text-sm text-gray-700 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-main focus:ring-1 focus:ring-main transition-all"
+          [class.border-red-400]="profileForm.controls.email.touched && profileForm.controls.email.invalid"
+        />
+        @if (profileForm.controls.email.touched && profileForm.controls.email.invalid) {
+          <p class="mt-1 text-xs text-red-500">Please enter a valid email address.</p>
+        }
+      </div>
+
+      <!-- Phone Number -->
+      <div>
+        <label for="phoneNumber" class="block text-xs font-semibold text-secondry mb-1.5">
+          Phone Number
+        </label>
+        <input
+          id="phoneNumber"
+          type="tel"
+          formControlName="phone"
+          placeholder="01xxxxxxxxx"
+          class="w-full py-2.5 px-4 text-sm text-gray-700 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-main focus:ring-1 focus:ring-main transition-all"
+          [class.border-red-400]="profileForm.controls.phone.touched && profileForm.controls.phone.invalid"
+        />
+        @if (profileForm.controls.phone.touched && profileForm.controls.phone.invalid) {
+          <p class="mt-1 text-xs text-red-500">Please enter a valid Egyptian mobile number.</p>
+        }
+      </div>
+
+      <!-- Save Changes Button -->
+      <div class="pt-2">
+        <button
+          type="submit"
+          [disabled]="isUpdatingProfile()"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-main hover:bg-green-700 disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-colors shadow-2xs cursor-pointer"
+        >
+          @if (isUpdatingProfile()) {
+            <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+            <span>Saving...</span>
+          } @else {
+            <i class="fa-solid fa-floppy-disk text-xs"></i>
+            <span>Save Changes</span>
+          }
+        </button>
+      </div>
+    </form>
+
+    <!-- Account Information Footer -->
+    <div class="mt-6 pt-5 border-t border-gray-100">
+      <h4 class="text-xs font-bold text-secondry mb-3">Account Information</h4>
+      <div class="space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-gray-400">User ID</span>
+          <span class="font-mono text-gray-600 font-medium">{{ userId() }}</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-gray-400">Role</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-main font-semibold capitalize">
+            {{ userRole() }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 2. Change Password Card ================= -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-2xs p-5 sm:p-7">
+    <!-- Card Header -->
+    <div class="flex items-center gap-3.5 mb-6">
+      <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-lock text-sm"></i>
+      </div>
+      <div>
+        <h3 class="text-sm sm:text-base font-bold text-secondry">Change Password</h3>
+        <p class="text-xs text-gray-400">Update your account password</p>
+      </div>
+    </div>
+
+    <!-- Password Form -->
+    <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="space-y-4">
+      <!-- Current Password -->
+      <div>
+        <label for="currentPassword" class="block text-xs font-semibold text-secondry mb-1.5">
+          Current Password
+        </label>
+        <div class="relative flex items-center">
+          <input
+            id="currentPassword"
+            [type]="showCurrentPass() ? 'text' : 'password'"
+            formControlName="currentPassword"
+            placeholder="Enter your current password"
+            class="w-full py-2.5 pl-4 pr-10 text-sm text-gray-700 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-main focus:ring-1 focus:ring-main transition-all"
+            [class.border-red-400]="passwordForm.controls.currentPassword.touched && passwordForm.controls.currentPassword.invalid"
+          />
+          <button
+            type="button"
+            (click)="showCurrentPass.set(!showCurrentPass())"
+            aria-label="Toggle current password visibility"
+            [attr.aria-pressed]="showCurrentPass()"
+            class="absolute right-3.5 text-gray-400 hover:text-gray-600 cursor-pointer"
+          >
+            <i aria-hidden="true" [class]="showCurrentPass() ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'" class="text-xs"></i>
+          </button>
+        </div>
+        @if (passwordForm.controls.currentPassword.touched && passwordForm.controls.currentPassword.invalid) {
+          <p class="mt-1 text-xs text-red-500">Current password is required.</p>
+        }
+      </div>
+
+      <!-- New Password -->
+      <div>
+        <label for="newPass" class="block text-xs font-semibold text-secondry mb-1.5">
+          New Password
+        </label>
+        <div class="relative flex items-center">
+          <input
+            id="newPass"
+            [type]="showNewPass() ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Enter your new password"
+            class="w-full py-2.5 pl-4 pr-10 text-sm text-gray-700 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-main focus:ring-1 focus:ring-main transition-all"
+            [class.border-red-400]="passwordForm.controls.password.touched && passwordForm.controls.password.invalid"
+          />
+          <button
+            type="button"
+            (click)="showNewPass.set(!showNewPass())"
+            aria-label="Toggle new password visibility"
+            [attr.aria-pressed]="showNewPass()"
+            class="absolute right-3.5 text-gray-400 hover:text-gray-600 cursor-pointer"
+          >
+            <i aria-hidden="true" [class]="showNewPass() ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'" class="text-xs"></i>
+          </button>
+        </div>
+        @if (passwordForm.controls.password.touched && passwordForm.controls.password.invalid) {
+          <p class="mt-1 text-xs text-red-500">New password must be at least 6 characters.</p>
+        } @else {
+          <p class="mt-1 text-[11px] text-gray-400">Must be at least 6 characters</p>
+        }
+      </div>
+
+      <!-- Confirm New Password -->
+      <div>
+        <label for="confirmNewPass" class="block text-xs font-semibold text-secondry mb-1.5">
+          Confirm New Password
+        </label>
+        <div class="relative flex items-center">
+          <input
+            id="confirmNewPass"
+            [type]="showConfirmPass() ? 'text' : 'password'"
+            formControlName="rePassword"
+            placeholder="Confirm your new password"
+            class="w-full py-2.5 pl-4 pr-10 text-sm text-gray-700 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-main focus:ring-1 focus:ring-main transition-all"
+            [class.border-red-400]="passwordForm.controls.rePassword.touched && (passwordForm.controls.rePassword.invalid || passwordForm.errors?.['passwordMismatch'])"
+          />
+          <button
+            type="button"
+            (click)="showConfirmPass.set(!showConfirmPass())"
+            aria-label="Toggle confirm new password visibility"
+            [attr.aria-pressed]="showConfirmPass()"
+            class="absolute right-3.5 text-gray-400 hover:text-gray-600 cursor-pointer"
+          >
+            <i aria-hidden="true" [class]="showConfirmPass() ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'" class="text-xs"></i>
+          </button>
+        </div>
+        @if (passwordForm.controls.rePassword.touched && passwordForm.controls.rePassword.hasError('required')) {
+          <p class="mt-1 text-xs text-red-500">Please confirm your new password.</p>
+        } @else if (passwordForm.controls.rePassword.touched && passwordForm.errors?.['passwordMismatch']) {
+          <p class="mt-1 text-xs text-red-500">Passwords do not match.</p>
+        }
+      </div>
+
+      <!-- Change Password Orange Button -->
+      <div class="pt-2">
+        <button
+          type="submit"
+          [disabled]="isUpdatingPassword()"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-colors shadow-2xs cursor-pointer"
+        >
+          @if (isUpdatingPassword()) {
+            <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+            <span>Updating...</span>
+          } @else {
+            <i class="fa-solid fa-lock text-xs"></i>
+            <span>Change Password</span>
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+
+</div>

@@ -1,0 +1,103 @@
+<section class="min-h-[75vh] bg-gray-50/40 py-8 sm:py-10">
+  <div class="container">
+
+    <!-- Back Link -->
+    <a
+      routerLink="/categories"
+      class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-500 hover:text-main transition-colors mb-5"
+    >
+      <i class="fa-solid fa-arrow-left text-xs"></i>
+      <span>Back to Categories</span>
+    </a>
+
+    <!-- Section Title -->
+    <h1 class="text-base sm:text-lg font-extrabold text-secondry mb-6">
+      @if (isLoading()) {
+        <span class="inline-block w-48 h-6 bg-gray-200 rounded animate-pulse"></span>
+      } @else {
+        <span>
+          {{ subcategories().length }} Subcategories
+          @if (categoryName()) {
+            in {{ categoryName() }}
+          }
+        </span>
+      }
+    </h1>
+
+    <!-- Loading Skeleton Grid -->
+    @if (isLoading()) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+        @for (item of skeletonItems; track item) {
+          <div class="bg-white border border-gray-100 rounded-xl p-6 animate-pulse">
+            <div class="w-11 h-11 rounded-xl bg-gray-200 mb-4"></div>
+            <div class="w-3/4 h-4 rounded bg-gray-200"></div>
+          </div>
+        }
+      </div>
+    } @else if (hasError()) {
+      <div class="bg-white border border-gray-100 rounded-2xl py-16 px-4 text-center">
+        <h2 class="text-base sm:text-lg font-bold text-secondry">
+          Failed to load subcategories
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1 mb-5">
+          Something went wrong while fetching subcategories.
+        </p>
+        <a
+          routerLink="/categories"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-main hover:bg-green-700 text-white text-xs sm:text-sm font-semibold transition-colors"
+        >
+          <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+          <span>Browse All Categories</span>
+        </a>
+      </div>
+    } @else if (subcategories().length > 0) {
+      <!-- Subcategories Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+        @for (sub of subcategories(); track sub._id) {
+          <a
+            routerLink="/products"
+            [queryParams]="{
+              subcategory: sub._id,
+              category: categoryName() || null
+            }"
+            [state]="{ subcategoryName: sub.name }"
+            class="group bg-white border border-gray-100 hover:border-main/40 rounded-xl p-6 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col items-start"
+          >
+            <!-- Green Folder Icon Box -->
+            <div
+              class="w-11 h-11 rounded-xl bg-emerald-50 text-main group-hover:bg-main group-hover:text-white flex items-center justify-center transition-colors duration-200 mb-4"
+            >
+              <i class="fa-solid fa-folder text-base"></i>
+            </div>
+
+            <!-- Subcategory Name -->
+            <h2 class="text-sm sm:text-[15px] font-bold text-secondry group-hover:text-main transition-colors">
+              {{ sub.name }}
+            </h2>
+          </a>
+        }
+      </div>
+    } @else {
+      <!-- Empty State -->
+      <div class="bg-white border border-gray-100 rounded-2xl py-16 px-4 text-center">
+        <div class="w-14 h-14 rounded-full bg-emerald-50 text-main flex items-center justify-center mx-auto mb-3">
+          <i class="fa-regular fa-folder-open text-xl"></i>
+        </div>
+        <h2 class="text-base sm:text-lg font-bold text-secondry">
+          No subcategories found
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1 mb-5">
+          There are currently no subcategories available under this category.
+        </p>
+        <a
+          routerLink="/categories"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-main hover:bg-green-700 text-white text-xs sm:text-sm font-semibold transition-colors"
+        >
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span>Browse All Categories</span>
+        </a>
+      </div>
+    }
+
+  </div>
+</section>

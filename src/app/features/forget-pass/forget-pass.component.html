@@ -1,0 +1,404 @@
+<section class="min-h-screen bg-gray-50/40 py-10 px-4 flex items-center justify-center">
+  <div class="container max-w-6xl">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+
+      <!-- ================= Left Side: Visual Illustration & Info ================= -->
+      <div class="hidden lg:flex flex-col items-center text-center">
+        <!-- Soft Green Illustration Card -->
+        <div
+          class="relative w-full max-w-lg h-72 rounded-3xl bg-emerald-50/80 border border-emerald-100/60 shadow-sm flex flex-col items-center justify-center overflow-hidden"
+        >
+          <!-- Decorative Background Circles -->
+          <span class="absolute -top-4 left-6 w-20 h-20 rounded-full bg-emerald-100/70"></span>
+          <span class="absolute top-12 right-10 w-12 h-12 rounded-full bg-emerald-100/70"></span>
+          <span class="absolute -bottom-8 right-6 w-28 h-28 rounded-full bg-emerald-100/70"></span>
+
+          <!-- Floating Tilted Icon Tiles -->
+          <div class="relative z-10 flex items-center justify-center gap-4">
+            <!-- Left Tile: Envelope -->
+            <div
+              class="w-12 h-12 rounded-xl bg-white shadow-md flex items-center justify-center text-main -rotate-12"
+            >
+              <i class="fa-solid fa-envelope text-base"></i>
+            </div>
+
+            <!-- Center Tile: Lock -->
+            <div
+              class="w-20 h-20 rounded-2xl bg-white shadow-lg flex items-center justify-center p-2.5"
+            >
+              <div class="w-full h-full rounded-xl bg-emerald-100/80 text-main flex items-center justify-center">
+                <i class="fa-solid fa-lock text-2xl"></i>
+              </div>
+            </div>
+
+            <!-- Right Tile: Shield -->
+            <div
+              class="w-12 h-12 rounded-xl bg-white shadow-md flex items-center justify-center text-main rotate-12"
+            >
+              <i class="fa-solid fa-shield-halved text-base"></i>
+            </div>
+          </div>
+
+          <!-- 3 Step Dots Indicator -->
+          <div class="relative z-10 flex items-center gap-2 mt-5">
+            <span
+              class="w-2 h-2 rounded-full transition-colors"
+              [class.bg-main]="currentStep() === 1"
+              [class.bg-emerald-300]="currentStep() !== 1"
+            ></span>
+            <span
+              class="w-2 h-2 rounded-full transition-colors"
+              [class.bg-main]="currentStep() === 2"
+              [class.bg-emerald-300]="currentStep() !== 2"
+            ></span>
+            <span
+              class="w-2 h-2 rounded-full transition-colors"
+              [class.bg-main]="currentStep() === 3"
+              [class.bg-emerald-300]="currentStep() !== 3"
+            ></span>
+          </div>
+        </div>
+
+        <!-- Left Text & Badges -->
+        <h2 class="text-2xl font-extrabold text-secondry mt-7">
+          Reset Your Password
+        </h2>
+        <p class="text-sm text-gray-500 max-w-md mt-2 leading-relaxed">
+          Don't worry, it happens to the best of us. We'll help you get back into your account in no time.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 mt-5 text-xs font-medium text-gray-500">
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-envelope text-main"></i>
+            Email Verification
+          </span>
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-main"></i>
+            Secure Reset
+          </span>
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-lock text-main"></i>
+            Encrypted
+          </span>
+        </div>
+      </div>
+
+      <!-- ================= Right Side: Multi-Step Form Card ================= -->
+      <div class="w-full max-w-md mx-auto bg-white rounded-3xl border border-gray-100 shadow-lg p-6 sm:p-9">
+
+        <!-- Brand Logo -->
+        <div class="text-center">
+          <a routerLink="/home" class="inline-block text-2xl font-extrabold tracking-tight">
+            <span class="text-main">Fresh</span><span class="text-secondry">Cart</span>
+          </a>
+
+          <!-- Dynamic Step Title & Subtitle -->
+          @if (currentStep() === 1) {
+            <h1 class="text-xl sm:text-2xl font-extrabold text-secondry mt-2">
+              Forgot Password?
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">
+              No worries, we'll send you a reset code
+            </p>
+          } @else if (currentStep() === 2) {
+            <h1 class="text-xl sm:text-2xl font-extrabold text-secondry mt-2">
+              Check Your Email
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">
+              Enter the 6-digit code sent to <span class="font-medium text-secondry">{{ submittedEmail() }}</span>
+            </p>
+          } @else {
+            <h1 class="text-xl sm:text-2xl font-extrabold text-secondry mt-2">
+              Create New Password
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">
+              Your new password must be different from previous passwords
+            </p>
+          }
+        </div>
+
+        <!-- ================= 3-Step Visual Progress Stepper ================= -->
+        <div class="flex items-center justify-center my-6">
+          <!-- Step 1 Circle -->
+          <div
+            class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all"
+            [class.bg-main]="currentStep() >= 1"
+            [class.text-white]="currentStep() >= 1"
+            [class.ring-4]="currentStep() === 1"
+            [class.ring-emerald-100]="currentStep() === 1"
+          >
+            @if (currentStep() > 1) {
+              <i class="fa-solid fa-check"></i>
+            } @else {
+              <i class="fa-solid fa-envelope"></i>
+            }
+          </div>
+
+          <!-- Connector 1 -> 2 -->
+          <div
+            class="w-12 sm:w-14 h-0.5 mx-1.5 transition-colors"
+            [class.bg-main]="currentStep() > 1"
+            [class.bg-gray-200]="currentStep() <= 1"
+          ></div>
+
+          <!-- Step 2 Circle -->
+          <div
+            class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all"
+            [class.bg-main]="currentStep() >= 2"
+            [class.text-white]="currentStep() >= 2"
+            [class.ring-4]="currentStep() === 2"
+            [class.ring-emerald-100]="currentStep() === 2"
+            [class.bg-gray-100]="currentStep() < 2"
+            [class.text-gray-400]="currentStep() < 2"
+          >
+            @if (currentStep() > 2) {
+              <i class="fa-solid fa-check"></i>
+            } @else {
+              <i class="fa-solid fa-key"></i>
+            }
+          </div>
+
+          <!-- Connector 2 -> 3 -->
+          <div
+            class="w-12 sm:w-14 h-0.5 mx-1.5 transition-colors"
+            [class.bg-main]="currentStep() > 2"
+            [class.bg-gray-200]="currentStep() <= 2"
+          ></div>
+
+          <!-- Step 3 Circle -->
+          <div
+            class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all"
+            [class.bg-main]="currentStep() === 3"
+            [class.text-white]="currentStep() === 3"
+            [class.ring-4]="currentStep() === 3"
+            [class.ring-emerald-100]="currentStep() === 3"
+            [class.bg-gray-100]="currentStep() < 3"
+            [class.text-gray-400]="currentStep() < 3"
+          >
+            <i class="fa-solid fa-lock"></i>
+          </div>
+        </div>
+
+        <!-- Server Error Message Alert -->
+        @if (errorMessage()) {
+          <div role="alert" class="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs flex items-start gap-2">
+            <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0" aria-hidden="true"></i>
+            <span>{{ errorMessage() }}</span>
+          </div>
+        }
+
+        <!-- ================= STEP 1 FORM: Email Address ================= -->
+        @if (currentStep() === 1) {
+          <form [formGroup]="emailForm" (ngSubmit)="submitEmail()" class="space-y-4">
+            <div>
+              <label for="resetEmail" class="block text-xs font-bold text-secondry mb-1.5">
+                Email Address
+              </label>
+              <div class="relative flex items-center">
+                <i class="fa-solid fa-envelope absolute left-3.5 text-gray-400 text-xs pointer-events-none"></i>
+                <input
+                  id="resetEmail"
+                  type="email"
+                  formControlName="email"
+                  placeholder="Enter your email address"
+                  class="w-full py-2.5 pl-10 pr-4 text-sm text-gray-700 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-main focus:ring-1 focus:ring-main transition-all"
+                  [class.border-red-400]="emailForm.controls.email.touched && emailForm.controls.email.invalid"
+                />
+              </div>
+              @if (emailForm.controls.email.touched && emailForm.controls.email.invalid) {
+                <p class="mt-1 text-xs text-red-500">
+                  @if (emailForm.controls.email.errors?.['required']) {
+                    Email address is required.
+                  } @else if (emailForm.controls.email.errors?.['email']) {
+                    Please enter a valid email address.
+                  }
+                </p>
+              }
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="isLoading()"
+              class="w-full py-3 px-5 rounded-xl bg-main hover:bg-green-700 disabled:opacity-60 text-white text-sm font-bold transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+            >
+              @if (isLoading()) {
+                <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+                <span>Sending Code...</span>
+              } @else {
+                <span>Send Reset Code</span>
+              }
+            </button>
+
+            <div class="text-center pt-1">
+              <a
+                routerLink="/login"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-main hover:underline"
+              >
+                <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                <span>Back to Sign In</span>
+              </a>
+            </div>
+
+            <div class="pt-4 border-t border-gray-100 text-center text-xs text-gray-500">
+              Remember your password?
+              <a routerLink="/login" class="font-bold text-main hover:underline ml-1">Sign In</a>
+            </div>
+          </form>
+        }
+
+        <!-- ================= STEP 2 FORM: Verification Code ================= -->
+        @if (currentStep() === 2) {
+          <form [formGroup]="codeForm" (ngSubmit)="submitCode()" class="space-y-4">
+            <div>
+              <label for="resetCode" class="block text-xs font-bold text-secondry mb-1.5">
+                Verification Code
+              </label>
+              <div class="relative flex items-center">
+                <i class="fa-solid fa-shield-halved absolute left-3.5 text-gray-400 text-xs pointer-events-none"></i>
+                <input
+                  id="resetCode"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="6"
+                  formControlName="resetCode"
+                  placeholder="• • • • • •"
+                  class="w-full py-2.5 pl-10 pr-4 text-center tracking-[0.45em] font-bold text-base text-secondry bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-main focus:ring-1 focus:ring-main transition-all placeholder:text-gray-400 placeholder:tracking-[0.35em]"
+                  [class.border-red-400]="codeForm.controls.resetCode.touched && codeForm.controls.resetCode.invalid"
+                />
+              </div>
+              @if (codeForm.controls.resetCode.touched && codeForm.controls.resetCode.invalid) {
+                <p class="mt-1 text-xs text-red-500 text-center">
+                  Please enter the 6-digit verification code sent to your email.
+                </p>
+              }
+            </div>
+
+            <!-- Resend Code Link -->
+            <div class="text-center text-xs text-gray-500">
+              Didn't receive the code?
+              <button
+                type="button"
+                (click)="resendCode()"
+                [disabled]="isResending()"
+                class="font-bold text-main hover:underline ml-1 disabled:opacity-50 cursor-pointer"
+              >
+                {{ isResending() ? 'Resending...' : 'Resend Code' }}
+              </button>
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="isLoading()"
+              class="w-full py-3 px-5 rounded-xl bg-main hover:bg-green-700 disabled:opacity-60 text-white text-sm font-bold transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+            >
+              @if (isLoading()) {
+                <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+                <span>Verifying...</span>
+              } @else {
+                <span>Verify Code</span>
+              }
+            </button>
+
+            <div class="text-center pt-1">
+              <button
+                type="button"
+                (click)="backToEmail()"
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-main transition-colors cursor-pointer"
+              >
+                <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                <span>Change email address</span>
+              </button>
+            </div>
+          </form>
+        }
+
+        <!-- ================= STEP 3 FORM: Create New Password ================= -->
+        @if (currentStep() === 3) {
+          <form [formGroup]="resetForm" (ngSubmit)="submitNewPassword()" class="space-y-4">
+            <!-- New Password -->
+            <div>
+              <label for="newPassword" class="block text-xs font-bold text-secondry mb-1.5">
+                New Password
+              </label>
+              <div class="relative flex items-center">
+                <i class="fa-solid fa-lock absolute left-3.5 text-gray-400 text-xs pointer-events-none"></i>
+                <input
+                  id="newPassword"
+                  [type]="showNewPassword() ? 'text' : 'password'"
+                  formControlName="newPassword"
+                  placeholder="Enter new password"
+                  class="w-full py-2.5 pl-10 pr-10 text-sm text-gray-700 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-main focus:ring-1 focus:ring-main transition-all"
+                  [class.border-red-400]="resetForm.controls.newPassword.touched && resetForm.controls.newPassword.invalid"
+                />
+                <button
+                  type="button"
+                  (click)="showNewPassword.set(!showNewPassword())"
+                  aria-label="Toggle password visibility"
+                  [attr.aria-pressed]="showNewPassword()"
+                  class="absolute right-3.5 text-gray-400 hover:text-gray-600 cursor-pointer"
+                >
+                  <i aria-hidden="true" [class]="showNewPassword() ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'" class="text-xs"></i>
+                </button>
+              </div>
+              @if (resetForm.controls.newPassword.touched && resetForm.controls.newPassword.invalid) {
+                <p class="mt-1 text-xs text-red-500">
+                  Password must be at least 6 characters and include letters and numbers.
+                </p>
+              }
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+              <label for="confirmPassword" class="block text-xs font-bold text-secondry mb-1.5">
+                Confirm Password
+              </label>
+              <div class="relative flex items-center">
+                <i class="fa-solid fa-lock absolute left-3.5 text-gray-400 text-xs pointer-events-none" aria-hidden="true"></i>
+                <input
+                  id="confirmPassword"
+                  [type]="showConfirmPassword() ? 'text' : 'password'"
+                  formControlName="confirmPassword"
+                  placeholder="Confirm new password"
+                  class="w-full py-2.5 pl-10 pr-10 text-sm text-gray-700 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-main focus:ring-1 focus:ring-main transition-all"
+                  [class.border-red-400]="resetForm.controls.confirmPassword.touched && (resetForm.controls.confirmPassword.invalid || resetForm.errors?.['passwordMismatch'])"
+                />
+                <button
+                  type="button"
+                  (click)="showConfirmPassword.set(!showConfirmPassword())"
+                  aria-label="Toggle confirm password visibility"
+                  [attr.aria-pressed]="showConfirmPassword()"
+                  class="absolute right-3.5 text-gray-400 hover:text-gray-600 cursor-pointer"
+                >
+                  <i aria-hidden="true" [class]="showConfirmPassword() ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'" class="text-xs"></i>
+                </button>
+              </div>
+              @if (resetForm.controls.confirmPassword.touched && resetForm.controls.confirmPassword.hasError('required')) {
+                <p class="mt-1 text-xs text-red-500">
+                  Please confirm your new password.
+                </p>
+              } @else if (resetForm.controls.confirmPassword.touched && resetForm.errors?.['passwordMismatch']) {
+                <p class="mt-1 text-xs text-red-500">
+                  Passwords do not match.
+                </p>
+              }
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="isLoading()"
+              class="w-full py-3 px-5 rounded-xl bg-main hover:bg-green-700 disabled:opacity-60 text-white text-sm font-bold transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer mt-2"
+            >
+              @if (isLoading()) {
+                <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+                <span>Resetting...</span>
+              } @else {
+                <span>Reset Password</span>
+              }
+            </button>
+          </form>
+        }
+
+      </div>
+    </div>
+  </div>
+</section>
